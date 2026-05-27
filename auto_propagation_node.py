@@ -94,7 +94,7 @@ for a in pnodes:
         pass
 
 if not candidates:
-    msg = "[PropNode] No enabled propagation nodes found. Current node unchanged: " + str(current) + " | DB nodes: " + str(len(pnodes))
+    msg = "[PropNode] " + ts + " | No enabled propagation nodes found. Current node unchanged: " + str(current) + " | DB nodes: " + str(len(pnodes))
     log(msg)
     notify(msg)
     sys.exit(0)
@@ -113,15 +113,15 @@ current_still_fresh = (
 )
 
 if best["hash"] == current:
-    msg = "[PropNode] Current node is still the best: " + best["hash"][:8] + "... (" + str(best["hops"]) + " hops) | Candidates: " + str(len(candidates))
+    msg = "[PropNode] " + ts + " | Current node is still the best: " + best["hash"] + " (" + str(best["hops"]) + " hops) | Candidates: " + str(len(candidates))
     log(msg)
     notify(msg)
     sys.exit(0)
 
 # Stick with the current node if it's still fresh and the best isn't strictly fewer hops
 if current_still_fresh and current_entry["hops"] <= best["hops"]:
-    msg = ("[PropNode] Keeping current node (still fresh): " + current[:8] + "... (" + str(current_entry["hops"]) + " hops)"
-           + " | Best available: " + best["hash"][:8] + "... (" + str(best["hops"]) + " hops)"
+    msg = ("[PropNode] " + ts + " | Keeping current node (still fresh): " + current + " (" + str(current_entry["hops"]) + " hops)"
+           + " | Best available: " + best["hash"] + " (" + str(best["hops"]) + " hops)"
            + " | Candidates: " + str(len(candidates)))
     log(msg)
     notify(msg)
@@ -129,8 +129,8 @@ if current_still_fresh and current_entry["hops"] <= best["hops"]:
 
 reason = "went stale (no announce in " + str(CURRENT_NODE_STALE_HOURS) + "h)" if not current_still_fresh else "better hops (" + str(best["hops"]) + " vs " + str(current_entry["hops"] if current_entry else "?") + ")"
 patch("/api/v1/config", {"lxmf_preferred_propagation_node_destination_hash": best["hash"]})
-msg = ("[PropNode] Switched to: " + best["hash"][:8] + "... (" + str(best["hops"]) + " hops)"
-       + " | Was: " + str(current)[:8] + "... (" + reason + ")"
+msg = ("[PropNode] " + ts + " | Switched to: " + best["hash"] + " (" + str(best["hops"]) + " hops)"
+       + " | Was: " + str(current) + " (" + reason + ")"
        + " | Candidates: " + str(len(candidates)))
 log(msg)
 notify(msg)
