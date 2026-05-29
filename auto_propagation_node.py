@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, base64, sys, urllib.request, urllib.error
+import json, base64, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 
 try:
@@ -133,4 +133,5 @@ msg = ("[PropNode] " + ts + " | Switched to: " + best["hash"] + " (" + str(best[
        + " | Was: " + str(current) + " (" + reason + ")"
        + " | Candidates: " + str(len(candidates)))
 log(msg)
+time.sleep(5)
 notify(msg)
